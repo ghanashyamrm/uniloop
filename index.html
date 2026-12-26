@@ -2219,5 +2219,92 @@ window.topoAfter=v=>{if(kill){kill();kill=null}if(v!=="home")return;const host=d
 if(document.getElementById("topoHero"))topoAfter("home");
 })();
 </script>
+<style>
+/* Squish Switch (React Bits), in the site's colours: beige track, navy outline, teal when on */
+.sqw{--sq-w:76px;--sq-h:38px;--sq-in:4px;--sq-th:30px;--sq-max:42px;--sq-fade:320ms;position:relative;display:inline-block;flex:none;width:var(--sq-w);height:var(--sq-h);vertical-align:middle}
+.sqw>input{position:absolute!important;left:-6px!important;top:-6px!important;width:calc(100% + 12px)!important;height:calc(100% + 12px)!important;margin:0!important;padding:0!important;opacity:0;z-index:1;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.sqw.held>input{cursor:grabbing}
+.sq{position:relative;display:block;width:100%;height:100%;border-radius:19px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink),2px 2px 0 var(--ink);transition:background-color var(--sq-fade) ease}
+.sq-th{position:absolute;top:var(--sq-in);left:0;width:var(--sq-th);height:var(--sq-th);border-radius:15px;background:var(--card);box-shadow:inset 0 0 0 2px var(--ink);transform:translateX(var(--sq-in));transition:background-color var(--sq-fade) ease}
+.sqw>input:checked~.sq{background:var(--blue)}
+.sqw>input:checked~.sq .sq-th{background:var(--yellow);transform:translateX(var(--sq-max))}
+.sqw[data-pv=on]>input~.sq{background:var(--blue)}
+.sqw[data-pv=on]>input~.sq .sq-th{background:var(--yellow)}
+.sqw[data-pv=off]>input~.sq{background:var(--panel)}
+.sqw[data-pv=off]>input~.sq .sq-th{background:var(--card)}
+.sqw>input:focus-visible~.sq{outline:3px solid var(--blue);outline-offset:3px}
+.sqw>input:disabled{cursor:not-allowed}
+.sqw>input:disabled~.sq{opacity:.5}
+label:has(>.sqw){gap:12px!important;align-items:center!important;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sq,.sq-th{transition-duration:1ms}}
+</style>
+<script>
+/* Squish Switch: every checkbox (except the sign-up student agreement) shows as a switch whose thumb stretches as it moves.
+   Port of React Bits' SquishSwitch (JS-CSS) to plain JS; the real checkbox stays underneath, invisible,
+   so labels, keyboard, forms and the site's own change handlers keep working. */
+(()=>{
+const W=76,H=38,IN=Math.max(3,Math.round(H*.11)),TH=H-IN*2,MIN=IN,MAX=W-IN-TH,MID=(MIN+MAX)/2,
+  SPEED=50,STRETCH=36,HOVER=1.035,MAX_STRETCH=.4,STRETCH_SPEED=600,
+  K=320-(50-SPEED)*3.2,D=29,M=.9,FK=320,FD=40,FM=.6,SK=520,SD=34,SM=.6,SLOP={fine:4,coarse:8};
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const LAST={},live=new Set();let raf=0,prev=0;
+const S=new WeakMap();
+const skip=i=>i.type!=="checkbox"||i.id==="suOk"||i.dataset.sq!==undefined||i.closest(".tchip")||i.classList.contains("vh")||i.hidden;
+const paint=s=>{const g=RM.matches?0:STRETCH/100,str=1+Math.min(MAX_STRETCH,Math.abs(s.f)/STRETCH_SPEED)*g;
+  const sx=str*s.sw,sy=s.sw/str,atRest=!s.drag&&Math.abs(s.x-s.to)<.02&&Math.abs(s.sw-1)<.0005&&Math.abs(s.f)<2.5;
+  s.th.style.transform=atRest?"":`translateX(${s.x.toFixed(2)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)})`};
+const step=(s,dt)=>{const x0=s.x;
+  if(RM.matches&&!s.drag){s.x=s.to;s.vx=0;s.f=0;s.fv=0;s.sw=1;s.swv=0;paint(s);return false}
+  const n=Math.max(1,Math.ceil(dt/(1/240))),h=dt/n;
+  for(let k=0;k<n;k++){
+    if(!s.drag){const a=(-K*(s.x-s.to)-D*s.vx)/M;s.vx+=a*h;s.x+=s.vx*h}
+    const v=s.drag?s.dv:s.vx,fa=(-FK*(s.f-v)-FD*s.fv)/FM;s.fv+=fa*h;s.f+=s.fv*h;
+    const sa=(-SK*(s.sw-s.swTo)-SD*s.swv)/SM;s.swv+=sa*h;s.sw+=s.swv*h}
+  if(s.drag)s.dv*=Math.exp(-dt*18);
+  paint(s);
+  return s.drag||Math.abs(s.x-s.to)>.01||Math.abs(s.vx)>.05||Math.abs(s.f)>2||Math.abs(s.fv)>4||Math.abs(s.sw-s.swTo)>.0005||Math.abs(s.swv)>.003};
+const loop=now=>{const dt=prev?Math.min((now-prev)/1000,1/30):1/60;prev=now;raf=0;
+  for(const s of live){if(!s.inp.isConnected){live.delete(s);continue}if(!step(s,dt)){s.x=s.to;s.vx=0;s.f=0;s.fv=0;s.sw=s.swTo;s.swv=0;paint(s);live.delete(s)}}
+  if(live.size)raf=requestAnimationFrame(loop);else prev=0};
+const wake=s=>{live.add(s);if(!raf){prev=0;raf=requestAnimationFrame(loop)}};
+const localX=(s,cx)=>{const r=s.tr.getBoundingClientRect(),sc=r.width/(s.tr.offsetWidth||r.width)||1;return(cx-r.left)/sc};
+const commit=(s,next)=>{if(next===s.inp.checked)return;s.inp.checked=next;s.inp.dispatchEvent(new Event("input",{bubbles:true}));s.inp.dispatchEvent(new Event("change",{bubbles:true}))};
+const end=(s,e,cancel)=>{const g=s.grip;if(!g||(e&&g.id!==e.pointerId))return;s.grip=null;try{s.inp.releasePointerCapture(g.id)}catch(_){}
+  s.drag=false;s.wrap.classList.remove("held");delete s.wrap.dataset.pv;
+  if(cancel){s.skip=true;s.to=g.on?MAX:MIN}else if(g.moved){s.skip=true;const next=s.x>MID;s.to=next?MAX:MIN;commit(s,next)}
+  setTimeout(()=>{s.skip=false},0);
+  s.swTo=!RM.matches&&s.inp.matches(":hover")?HOVER:1;wake(s)};
+const upgrade=inp=>{if(skip(inp))return;inp.dataset.sq="";inp.setAttribute("role","switch");
+  const wrap=document.createElement("span");wrap.className="sqw";
+  const tr=document.createElement("span");tr.className="sq";tr.setAttribute("aria-hidden","true");
+  const th=document.createElement("span");th.className="sq-th";tr.appendChild(th);
+  inp.parentNode.insertBefore(wrap,inp);wrap.append(inp,tr);
+  const on=inp.checked,key=inp.id&&LAST[inp.id],fresh=key&&performance.now()-key.t<700;
+  const s={inp,wrap,tr,th,to:on?MAX:MIN,x:fresh?key.x:(on?MAX:MIN),vx:fresh?key.vx:0,f:fresh?key.f:0,fv:0,sw:fresh?key.sw:1,swv:0,swTo:1,drag:false,dv:0,grip:null,skip:false};
+  S.set(inp,s);if(fresh)wake(s);
+  inp.addEventListener("pointerdown",e=>{if(inp.disabled||s.grip||e.button!==0)return;
+    s.grip={id:e.pointerId,grab:localX(s,e.clientX)-s.x,moved:false,startX:e.clientX,on:inp.checked,slop:e.pointerType==="touch"?SLOP.coarse:SLOP.fine,lx:s.x,lt:performance.now()};
+    try{inp.setPointerCapture(e.pointerId)}catch(_){}
+    if(!RM.matches)s.swTo=1.09;s.drag=true;s.dv=0;s.wrap.classList.add("held");wake(s)});
+  inp.addEventListener("pointermove",e=>{const g=s.grip;if(!g||g.id!==e.pointerId)return;
+    if(!g.moved&&Math.abs(e.clientX-g.startX)>g.slop)g.moved=true;if(!g.moved)return;
+    const nx=clamp(localX(s,e.clientX)-g.grab,MIN,MAX),now=performance.now(),dt=Math.max(.004,(now-g.lt)/1000);
+    s.dv=(nx-g.lx)/dt;g.lx=nx;g.lt=now;s.x=nx;s.wrap.dataset.pv=nx>MID?"on":"off";wake(s)});
+  inp.addEventListener("pointerup",e=>end(s,e,false));
+  inp.addEventListener("pointercancel",e=>end(s,e,true));
+  inp.addEventListener("lostpointercapture",e=>end(s,e,true));
+  inp.addEventListener("keydown",e=>{if(e.key==="Escape"&&s.grip)end(s,null,true)});
+  inp.addEventListener("click",e=>{if(s.skip){s.skip=false;e.preventDefault()}});
+  inp.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!inp.disabled&&!RM.matches&&!s.grip){s.swTo=HOVER;wake(s)}});
+  inp.addEventListener("pointerleave",()=>{if(!s.grip){s.swTo=1;wake(s)}})};
+// Runs before the page's own handlers, which may redraw and replace the switch: the new one carries on the motion.
+addEventListener("change",e=>{const i=e.target,s=i&&S.get(i);if(!s)return;s.to=i.checked?MAX:MIN;
+  if(i.id)LAST[i.id]={x:s.x,vx:s.vx,f:s.f,sw:s.sw,t:performance.now()};wake(s)},true);
+const scan=()=>document.querySelectorAll('input[type="checkbox"]:not([data-sq])').forEach(upgrade);
+let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;scan()})}).observe(document.documentElement,{childList:true,subtree:true});
+scan();
+})();
+</script>
 </body>
 </html>
