@@ -524,7 +524,7 @@ return `<section class="hm-hero">
 <form id="search" style="display:flex;gap:10px"><input id="q" placeholder="Search events, people, notes…" aria-label="Search"><button class="btn">Search</button></form><div id="results"></div></div>
 <div style="position:relative;overflow:hidden;background:var(--panel);border-left:2px solid var(--ink);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center"><div aria-hidden="true" style="position:absolute;width:250px;height:250px;right:-96px;top:-96px;border-radius:50%;background:var(--lav);border:2px solid var(--ink)"></div>${[["#discover","Events","What's happening?","var(--coral)"],["#communities","Communities","Find your people","var(--blue)"],["#projects","Projects","Build something","var(--lav)"],["#study","Study Hub","Notes & PYQs","var(--yellow)"]].map(x=>`<a class="hm-tile" href="${x[0]}" style="background:${x[3]};color:${x[3]=="var(--blue)"?"#fff":"var(--ink)"}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join("")}</div></section>
 <div class="hm-band">${[[mine.length,"Going","#discover"],[st.joined.length,"Communities","#communities"],[saved.length,"Saved notes","#study"],[market.length+BM.open().length,"Items for sale","#market"]].map(s=>`<a href="${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></a>`).join("")}</div>
-<div class="lt-zone"><div class="lt-host" id="ltHost" aria-hidden="true"></div><div class="wrap"><p class="mute" style="font-size:13px;margin:14px 0 0">Preview: the community posts below are sample content.</p></div>
+<div class="wrap"><p class="mute" style="font-size:13px;margin:14px 0 0">Preview: the community posts below are sample content.</p></div>
 
 ${sec("My loop","Your stuff",null,"",`<div class="hm-two">
 <div class="card"><div class="ctitle"><h3>Your upcoming events</h3><a class="hm-all" href="#discover">All events →</a></div>${mine.length?mine.map(e=>`<div class="row">${dchip(e)}<div class="grow"><h3>${e.t}</h3><div class="mute">${e.w} · ${e.n+1} going</div></div><button class="btn on" data-rsvp="${e.id}">Going ✓</button></div>`).join("")+(mine.length<3?`<div class="pmeta" style="margin:14px 0 2px;text-transform:none">Up next on campus</div>`+events.filter(e=>!st.rsvp.includes(e.id)).sort((a,b)=>b.n-a.n).slice(0,3-mine.length).map(e=>`<div class="row">${dchip(e)}<div class="grow"><h3>${e.t}</h3><div class="mute">${e.w} · ${e.n} going</div></div><button class="btn ghost" data-rsvp="${e.id}">RSVP</button></div>`).join(""):""):`<div class="empty">${events.length?"You haven't RSVP'd to anything yet. Try one of these:":"No events announced yet. New ones will show up here."}</div>${events.slice().sort((a,b)=>b.n-a.n).slice(0,2).map(e=>`<div class="row">${dchip(e)}<div class="grow"><h3>${e.t}</h3><div class="mute">${e.w} · ${e.n} going</div></div><button class="btn" data-rsvp="${e.id}">RSVP</button></div>`).join("")}`}</div>
@@ -533,7 +533,7 @@ ${sec("My loop","Your stuff",null,"",`<div class="hm-two">
 </div>`)}
 
 ${sec("For you","Picked for your interests",null,"",`<div style="display:flex;justify-content:flex-end;margin:-52px 0 14px" class="navbtns"><button class="btn ghost" data-scroll="-1" aria-label="Previous picks">‹</button><button class="btn ghost" data-scroll="1" aria-label="Next picks">›</button></div>
-<div class="scroller" id="fyRow">${fy.map(x=>`<div class="card"><span class="tag" style="align-self:flex-start">${x.k}</span><h3>${esc(x.o.t)}</h3><div class="mute" style="font-size:14px">${fyMeta(x)}</div>${x.why.length?`<div class="fy-why"><i></i>Because you like ${esc(x.why.slice(0,2).join(" & "))}</div>`:`<div class="fy-why"><i></i>Popular on campus</div>`}${fyBtn(x)}</div>`).join("")}</div>`,ints.length?`Based on ${esc(ints.slice(0,3).join(", "))}${ints.length>3?` and ${ints.length-3} more`:""}. <a href="#welcome" style="color:var(--t-blue)">Edit interests</a>`:`<a href="#welcome" style="color:var(--t-blue)">Pick your interests</a> to get better picks.`)}</div>
+<div class="scroller" id="fyRow">${fy.map(x=>`<div class="card"><span class="tag" style="align-self:flex-start">${x.k}</span><h3>${esc(x.o.t)}</h3><div class="mute" style="font-size:14px">${fyMeta(x)}</div>${x.why.length?`<div class="fy-why"><i></i>Because you like ${esc(x.why.slice(0,2).join(" & "))}</div>`:`<div class="fy-why"><i></i>Popular on campus</div>`}${fyBtn(x)}</div>`).join("")}</div>`,ints.length?`Based on ${esc(ints.slice(0,3).join(", "))}${ints.length>3?` and ${ints.length-3} more`:""}. <a href="#welcome" style="color:var(--t-blue)">Edit interests</a>`:`<a href="#welcome" style="color:var(--t-blue)">Pick your interests</a> to get better picks.`)}
 
 ${sec("Campus buzz","What's happening at NHCE",null,"",`<div class="hm-three">
 <div class="card"><div class="ctitle"><h3>Trending events</h3><a class="hm-all" href="#discover">More →</a></div>${events.slice().sort((a,b)=>(b.feat?1e6:0)+b.n-((a.feat?1e6:0)+a.n)).slice(0,3).map(e=>{const on=st.rsvp.includes(e.id);return `<div class="row">${dchip(e)}<div class="grow"><h3>${e.t}</h3><div class="mute">${e.n+(on?1:0)} going · ${e.c}</div></div><button class="btn ${on?"on":"ghost"}" data-rsvp="${e.id}" aria-label="${on?"Cancel RSVP":"RSVP"} ${esc(e.t)}">${on?"✓":"RSVP"}</button></div>`}).join("")||`<div class="empty">No events announced yet.</div>`}</div>
@@ -1701,7 +1701,7 @@ const render=keep=>{if(holdUI)return;const y=scrollY;let r=(location.hash.slice(
 if(v=="welcome"){if(keep!==1||!intInit){pick=[...(me().interests||[])];intExtra=pick.filter(x=>!allInterests.includes(x));intInit=true}}else intInit=false;if(v=="profile"&&keep!==1)avCur=null;const out=v=="signin"||v=="loading";document.body.classList.toggle("out",out);
 navSet(out?"":pages.map(p=>`<a href="#${p[0]}" class="${p[0]==v?"cur":""}"${p[0]==v?' aria-current="page"':""}>${p[1]}${navBadge(p[0])}</a>`).join(""));
 acmRender(out);
-$("app").innerHTML=(isDemo()&&!out?`<div class="demo-bar"><span>✦ Demo account</span><span style="font-weight:400">Sample data only. Anything you do stays in this browser.</span><button type="button" data-exitdemo>Exit demo</button></div>`:"")+views[v]();window.scrollTo(0,keep===1?y:0);pgFx(v);mountSignin();lfAfter(out);evAfter(out);pvAfter(out);bdAfter(out);shAfter(out);exAfter(out,v);dlAfter(v);glsAfter();gaView(v);stAfter(v);window.topoAfter&&topoAfter(v);window.ltAfter&&ltAfter(v)};
+$("app").innerHTML=(isDemo()&&!out?`<div class="demo-bar"><span>✦ Demo account</span><span style="font-weight:400">Sample data only. Anything you do stays in this browser.</span><button type="button" data-exitdemo>Exit demo</button></div>`:"")+views[v]();window.scrollTo(0,keep===1?y:0);pgFx(v);mountSignin();lfAfter(out);evAfter(out);pvAfter(out);bdAfter(out);shAfter(out);exAfter(out,v);dlAfter(v);glsAfter();gaView(v);stAfter(v);window.topoAfter&&topoAfter(v)};
 addEventListener("hashchange",render);addEventListener("hashchange",()=>{if(location.hash=="#demo"&&!(user&&prof))enterDemo()});
 
 document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.dataset.tab2){e.preventDefault();tab=a.dataset.tab2;render();return}if(a&&a.hasAttribute("data-forgot")){e.preventDefault();forgot();return}
@@ -2304,174 +2304,6 @@ addEventListener("change",e=>{const i=e.target,s=i&&S.get(i);if(!s)return;s.to=i
 const scan=()=>document.querySelectorAll('input[type="checkbox"]:not([data-sq])').forEach(upgrade);
 let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;scan()})}).observe(document.documentElement,{childList:true,subtree:true});
 scan();
-})();
-</script>
-<style>
-/* Light Tunnel (React Bits) behind "Your stuff" and "Picked for your interests", drawn in navy ink with teal pulses */
-.lt-zone{position:relative}
-.lt-host{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent)}
-.lt-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-.lt-zone>:not(.lt-host){position:relative;z-index:1}
-</style>
-<script>
-/* Light Tunnel behind Home's "Your stuff" and "Picked for your interests".
-   Port of React Bits' LightTunnel (JS + CSS) to plain JS, drawn as ink for the light page (lightMode).
-   One WebGL canvas for the whole visit: each Home redraw moves it into the new page, so it never restarts. */
-(()=>{
-const CFG={cableColor:"#18213D",pulseColor:"#117F7D",tunnelColor:"#18213D",tunnelOpacity:0,speed:.1,flow:-1,pulseSpeed:2,pulseLength:.28,pulseBlend:.6,
-  pulseWidth:1,pulseDensity:.5,cableCount:56,thickness:.35,rimWidth:.15,waviness:.3,sway:.5,bend:.4,size:1,centerX:0,centerY:0,glow:1,fadeNear:.5,fadeFar:2,
-  brightness:1,colorVariance:true,grain:false,grainIntensity:.05,opacity:.6,mouseInteraction:true,mouseStrength:.1,clickSurge:true,intro:true,variation:0,lightMode:true,dpr:1.5};
-const INTRO_SECONDS=1.8,IDLE_MS=33;
-const VERTEX=`#version 300 es
-in vec2 aPosition;
-void main(){gl_Position=vec4(aPosition,0.0,1.0);}`;
-const FRAGMENT=`#version 300 es
-precision highp float;
-uniform vec2 uResolution;uniform vec2 uCenter;uniform float uScale;uniform float uRatio;uniform float uTime;uniform float uDrift;uniform vec2 uSteer;
-uniform float uBend;uniform float uCount;uniform float uSwing;uniform float uWave;uniform float uWidth;uniform float uPulseWidth;uniform float uHead;
-uniform float uTail;uniform float uChance;uniform float uSpacing;uniform float uPulseSpeed;uniform float uFlow;uniform float uHalo;uniform float uGlow;
-uniform float uBrightness;uniform float uVariance;uniform float uBody;uniform float uFadeNear;uniform float uFadeFar;uniform vec3 uCable;uniform vec3 uPulse;
-uniform vec3 uTunnel;uniform vec3 uSurge;uniform float uReveal;uniform float uGrain;uniform float uSeed;uniform float uLight;uniform float uOpacity;
-out vec4 outColor;
-const float TAU=6.2831853;
-vec3 inkOf(vec3 color,float depthOfInk){
-  float luma=dot(color,vec3(0.2126,0.7152,0.0722));
-  float peak=max(color.r,max(color.g,color.b));
-  float chroma=(peak-min(color.r,min(color.g,color.b)))/max(peak,0.001);
-  return color*min(1.0,mix(depthOfInk,depthOfInk*1.7,chroma)/max(luma,0.001));
-}
-float hash(float n){return fract(sin(n*127.1+uSeed*311.7)*43758.5453);}
-vec2 bendAt(float depth){
-  float reach=1.0-exp(-max(depth,0.0)*0.55);
-  vec2 wobble=vec2(sin(uDrift*0.37+depth*0.31),cos(uDrift*0.29+depth*0.23))*uBend;
-  return (wobble+uSteer)*reach;
-}
-void main(){
-  vec2 p=(gl_FragCoord.xy-0.5*uResolution-uCenter)/uScale;
-  float depth=-log(max(length(p),1e-5));
-  vec2 q=p;
-  for(int i=0;i<4;i++){q=p-bendAt(depth);depth=-log(max(length(q),1e-5));}
-  float r=length(q);float px=r*uScale;float turn=atan(q.y,q.x)/TAU;
-  float s=turn-uSwing-uWave*sin(depth*1.2+uDrift*0.5);
-  float cell=floor(s*uCount);float spacing=TAU*px/uCount;float near=smoothstep(0.55,1.25,r);
-  float width=uWidth*(1.0+near*1.2);float soft=uRatio*(0.55+near*0.9);float tight=uRatio*uHalo*(1.0+near);float wide=tight*4.5;
-  float lines=0.0;float body=0.0;vec3 glow=vec3(0.0);float strokes=0.0;
-  for(int k=-3;k<=3;k++){
-    float i=cell+float(k);float id=mod(i,uCount);
-    float h1=hash(id);float h2=hash(id+17.0);float h3=hash(id+41.0);float h4=hash(id+73.0);
-    float center=(i+0.5+(h1-0.5)*0.55)/uCount;
-    center+=0.12*sin(depth*(0.8+h2*0.9)+uDrift*(0.4+h3*0.5)+h4*TAU)/uCount;
-    float d=abs(s-center)*TAU*px;
-    float shade=1.0+uVariance*(h3-0.5)*0.9;
-    float reach=smoothstep(spacing*2.4,spacing*1.4,d);
-    lines+=smoothstep(width+soft,width-soft,d)*shade;
-    body+=exp(-d/max(spacing*0.22,0.001))*shade*reach;
-    float x=depth*uSpacing+uTime*uPulseSpeed*(0.55+h2*0.6)*uFlow+h4*7.0;
-    float lead=(fract(x)-0.5)/uSpacing*uFlow;
-    float lit=step(hash(id*3.7+floor(x)*13.1),uChance);
-    float limit=0.5/uSpacing;
-    float head=exp(-pow(max(-lead,0.0)/uHead,2.0))*smoothstep(-limit,-limit*0.8,lead);
-    float tail=exp(-max(lead,0.0)/uTail)*smoothstep(limit,limit*0.55,lead);
-    float pulse=(lead<0.0?head:tail)*lit;
-    float ring=uSurge.y*exp(-pow((depth-uSurge.x)/uSurge.z,2.0));
-    pulse=max(pulse,ring);
-    float hot=pulse*(lead<0.0?1.0:exp(-max(lead,0.0)/(uTail*0.35)));
-    float core=uPulseWidth*width+0.35*uRatio;
-    float stroke=smoothstep(core+soft,core-soft,d);
-    float bloom=(exp(-d/tight)*0.7+exp(-d/wide)*0.18)*uGlow*reach;
-    vec3 tint=mix(uPulse,vec3(1.0),hot*0.55*(1.0-uLight));
-    glow+=tint*pulse*(stroke*1.5+bloom)*shade;
-    strokes+=pulse*stroke*shade;
-  }
-  float lod=smoothstep(4.0,1.2,spacing);
-  float average=min(2.0*uWidth/max(spacing,0.001),1.0);
-  lines=mix(lines,average,lod);
-  glow=mix(glow,uPulse*average*0.6*uChance,lod);
-  strokes=mix(strokes,average*0.6*uChance,lod);
-  body=mix(body,1.0,lod)*uBody;
-  float rr=r*0.25;
-  float fade=smoothstep(0.0,uFadeNear,rr)*smoothstep(uFadeFar,uFadeFar*0.55,rr);
-  fade*=smoothstep(uReveal-0.6,uReveal,depth);
-  float grain=1.0;
-  if(uGrain>0.0){grain+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233))+uTime*7.0)*43758.5453)-0.5)*uGrain*4.0;}
-  if(uLight>0.5){
-    float hairline=clamp(lines*0.26+body*0.2,0.0,1.0);
-    float stroke=clamp(strokes*1.6,0.0,1.0);
-    float haze=clamp(length(glow)*0.12,0.0,0.25);
-    float ink=clamp(hairline+stroke+haze,0.0,1.0)*fade*uOpacity*grain;
-    vec3 tone=mix(inkOf(uCable,0.3),inkOf(uPulse,0.16),clamp(stroke+haze*2.0,0.0,1.0));
-    tone=mix(tone,inkOf(uTunnel,0.3),clamp(body*uBody,0.0,1.0)*0.5);
-    outColor=vec4(tone*ink,ink);
-    return;
-  }
-  vec3 light=(uCable*lines*0.12+uTunnel*body*0.35+glow)*uBrightness*fade*grain;
-  vec3 mapped=(1.0-exp(-light*1.4))*uOpacity;
-  outColor=vec4(mapped,max(mapped.r,max(mapped.g,mapped.b)));
-}`;
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const hex=h=>{const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
-const canvas=document.createElement("canvas");canvas.className="lt-canvas";canvas.setAttribute("aria-hidden","true");
-let gl=null,prog=null,u={},vao=null,buf=null;
-const init=()=>{gl=canvas.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false});if(!gl)return false;
-  try{const dbg=gl.getExtension("WEBGL_debug_renderer_info"),rn=String(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));soft=/swiftshader|llvmpipe|softpipe|software|basic render|mesa offscreen/i.test(rn)&&!window.LT_FORCE}catch(_){}
-  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);if(gl.getShaderParameter(x,gl.COMPILE_STATUS))return x;gl.deleteShader(x);return null};
-  const v=sh(gl.VERTEX_SHADER,VERTEX),f=sh(gl.FRAGMENT_SHADER,FRAGMENT),p=gl.createProgram();if(!v||!f||!p)return false;
-  gl.attachShader(p,v);gl.attachShader(p,f);gl.bindAttribLocation(p,0,"aPosition");gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);
-  if(!gl.getProgramParameter(p,gl.LINK_STATUS)){gl.deleteProgram(p);return false}
-  prog=p;u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const info=gl.getActiveUniform(p,i);if(info)u[info.name]=gl.getUniformLocation(p,info.name)}
-  buf=gl.createBuffer();vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buf);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);return true};
-/* Without a graphics card the browser draws WebGL on the CPU; there the tunnel stays a still picture so the page stays responsive. */
-let ready=false,tried=false,soft=false;
-const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,still=()=>rm||soft;
-const pointer={x:0,y:0,inside:false,at:0},steer={x:0,y:0},surge={age:10};
-let time=0,drift=0,reveal=CFG.intro&&!rm?0:1,raf=0,last=0,lastPaint=0,visible=true,host=null,ro=null,io=null;
-const C=hex(CFG.cableColor),P=hex(CFG.pulseColor),T=hex(CFG.tunnelColor);
-const render=()=>{if(!ready||!host)return;const s=CFG,width=canvas.width,height=canvas.height,ratio=width/Math.max(1,host.clientWidth),minSide=Math.min(width,height),
-  flow=s.flow,span=3.4,travel=surge.age*2.6,surgeDepth=flow>0?span-travel:-.6+travel,
-  surgeLevel=surge.age<2.4?Math.min(1,surge.age/.12)*Math.exp(-surge.age*1.1):0,eased=reveal*reveal*(3-2*reveal);
-  gl.viewport(0,0,width,height);gl.useProgram(prog);gl.bindVertexArray(vao);
-  gl.uniform2f(u.uResolution,width,height);gl.uniform2f(u.uCenter,s.centerX*minSide,s.centerY*minSide);gl.uniform1f(u.uScale,minSide*.5*s.size);
-  gl.uniform1f(u.uRatio,ratio);gl.uniform1f(u.uTime,time);gl.uniform1f(u.uDrift,drift);gl.uniform2f(u.uSteer,steer.x,steer.y);
-  gl.uniform1f(u.uBend,s.bend*.45);gl.uniform1f(u.uCount,s.cableCount);gl.uniform1f(u.uSwing,(Math.sin(drift*.9)*s.sway*.5)/(Math.PI*2));
-  gl.uniform1f(u.uWave,s.waviness*.15);gl.uniform1f(u.uWidth,(.25+s.thickness*1.5)*ratio);gl.uniform1f(u.uPulseWidth,.6+s.pulseWidth*.9);
-  const len=s.pulseLength*1.2;gl.uniform1f(u.uHead,len*(.08+s.pulseBlend*.22));gl.uniform1f(u.uTail,len*(.5+s.pulseBlend*.7));
-  gl.uniform1f(u.uChance,s.pulseDensity);gl.uniform1f(u.uSpacing,.4);gl.uniform1f(u.uPulseSpeed,s.pulseSpeed*4);gl.uniform1f(u.uFlow,flow);
-  gl.uniform1f(u.uHalo,1.2+s.rimWidth*8);gl.uniform1f(u.uGlow,s.glow);gl.uniform1f(u.uBrightness,s.brightness);gl.uniform1f(u.uVariance,s.colorVariance?1:0);
-  gl.uniform1f(u.uBody,s.tunnelOpacity);gl.uniform1f(u.uFadeNear,s.fadeNear);gl.uniform1f(u.uFadeFar,s.fadeFar);
-  gl.uniform3fv(u.uCable,C);gl.uniform3fv(u.uPulse,P);gl.uniform3fv(u.uTunnel,T);gl.uniform3f(u.uSurge,surgeDepth,surgeLevel,.22);
-  gl.uniform1f(u.uReveal,1.7-eased*3.6);gl.uniform1f(u.uGrain,s.grain?s.grainIntensity:0);gl.uniform1f(u.uSeed,s.variation);
-  gl.uniform1f(u.uLight,s.lightMode?1:0);gl.uniform1f(u.uOpacity,s.opacity);gl.drawArrays(gl.TRIANGLES,0,3)};
-const frame=now=>{raf=0;if(!host||!visible||document.hidden||!canvas.isConnected)return;
-  const s=CFG,dt=last?clamp((now-last)/1000,.0005,.05):1/60;last=now;const reduce=still(),motion=reduce?0:1;
-  time+=dt*s.speed*motion;drift+=dt*(s.speed+.2)*motion;surge.age+=dt;
-  if(s.intro&&!reduce&&reveal<1)reveal=Math.min(1,reveal+dt/INTRO_SECONDS);else if(!s.intro||reduce)reveal=1;
-  const engaged=s.mouseInteraction&&pointer.inside&&!reduce,reach=s.mouseStrength*2.5,tx=engaged?pointer.x*reach:0,ty=engaged?pointer.y*reach:0,follow=1-Math.exp(-dt/.6);
-  steer.x+=(tx-steer.x)*follow;steer.y+=(ty-steer.y)*follow;
-  const settled=Math.abs(tx-steer.x)<.0005&&Math.abs(ty-steer.y)<.0005,lively=!settled||reveal<1||surge.age<2.4||now-pointer.at<800;
-  // The slow drift alone looks the same at half the frame rate; anything following the hand gets every frame.
-  if(lively||now-lastPaint>=IDLE_MS){render();lastPaint=now}
-  if(motion>0||!settled||reveal<1||surge.age<2.4)raf=requestAnimationFrame(frame);else last=0};
-const wake=()=>{if(!raf&&host&&visible&&!document.hidden)raf=requestAnimationFrame(frame)};
-const resize=()=>{if(!host)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight),r=Math.min(CFG.dpr||devicePixelRatio||1,devicePixelRatio||1,2);
-  canvas.width=Math.max(1,Math.round(w*r));canvas.height=Math.max(1,Math.round(h*r));render();wake()};
-const locate=e=>{if(!host)return;const rc=host.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;
-  pointer.inside=x>=0&&y>=0&&x<=rc.width&&y<=rc.height;const sc=Math.min(rc.width,rc.height)*.5;
-  pointer.x=(x-rc.width/2)/Math.max(1,sc);pointer.y=(rc.height/2-y)/Math.max(1,sc)};
-addEventListener("pointermove",e=>{if(!host||still())return;locate(e);if(pointer.inside)pointer.at=performance.now();wake()},{passive:true});
-addEventListener("pointerdown",e=>{if(!host)return;locate(e);if(!pointer.inside||!CFG.clickSurge||still())return;surge.age=0;pointer.at=performance.now();wake()},{passive:true});
-const up=e=>{if(e.pointerType!=="mouse")pointer.inside=false};addEventListener("pointerup",up,{passive:true});addEventListener("pointercancel",up,{passive:true});
-document.documentElement.addEventListener("pointerleave",()=>{pointer.inside=false});
-document.addEventListener("visibilitychange",()=>{last=0;wake()});
-canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();ready=false});
-canvas.addEventListener("webglcontextrestored",()=>{ready=init();if(soft)reveal=1;resize()});
-window.ltAfter=v=>{if(ro){ro.disconnect();ro=null}if(io){io.disconnect();io=null}
-  const h=v==="home"?document.getElementById("ltHost"):null;host=h;if(!h){cancelAnimationFrame(raf);raf=0;last=0;return}
-  if(!tried){tried=true;ready=init();if(soft)reveal=1}if(!ready)return;
-  h.appendChild(canvas);
-  ro=new ResizeObserver(resize);ro.observe(h);io=new IntersectionObserver(es=>{visible=es.some(x=>x.isIntersecting&&x.intersectionRatio>=.08);if(visible){last=0;wake()}},{threshold:[0,.08,.2]});io.observe(h);
-  resize()};
-if(document.getElementById("ltHost"))ltAfter("home");
 })();
 </script>
 </body>
