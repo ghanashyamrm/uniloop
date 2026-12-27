@@ -519,10 +519,10 @@ sec=(tag,title,link,linkTxt,body,sub="")=>`<section class="hm-sec"><div class="w
 dchip=e=>`<span class="dchip"><b>${e.dd}</b>${e.mm}</span>`,
 fyBtn=x=>x.k=="Event"?(st.rsvp.includes(x.o.id)?`<button class="btn on" data-rsvp="${x.o.id}">Going ✓</button>`:`<button class="btn" data-rsvp="${x.o.id}">RSVP</button>`):x.k=="Community"?`<button class="btn" data-join="${x.o.id}">Join</button>`:x.k=="Project"?`<button class="btn ghost" data-ask="${esc(x.o.t)}">I'm interested</button>`:`<button class="btn ${saved.includes(x.o.id)?"on":"ghost"}" data-save="${x.o.id}">${saved.includes(x.o.id)?"Saved ✓":"Save"}</button>`,
 fyMeta=x=>x.k=="Event"?`${x.o.d} · ${x.o.w}`:x.k=="Community"?`${x.o.s}`:x.k=="Project"?`${esc(x.o.by)} · ${x.o.open} spot${x.o.open>1?"s":""} open`:`${x.o.s} · ${x.o.k} · ${x.o.sv} saves`;
-return `<section class="hm-hero">
+return `<div class="topo-zone"><div class="topo-layer" aria-hidden="true"><div class="topo-stick" id="topoHome"><canvas></canvas></div></div><section class="hm-hero">
 <div style="position:relative;padding:48px clamp(20px,4vw,48px)">${star("90%","8%",22,"#8EA5F4")}<span class="tag eyb">${greet} · ${esc(today)}</span><h1 style="font-size:clamp(34px,5.4vw,56px);margin:16px 0 14px">Hey ${first}, here's your loop.</h1><p style="margin:0 0 24px;max-width:46ch;color:var(--mute);font-size:17px">${mine.length?`${mine.length} event${mine.length>1?"s":""} on your list`:"No events on your list yet"} · ${feed.length} new post${feed.length==1?"":"s"} in your communities · ${fy.length} picks for you${exHome()}</p>
 <form id="search" style="display:flex;gap:10px"><input id="q" placeholder="Search events, people, notes…" aria-label="Search"><button class="btn">Search</button></form><div id="results"></div></div>
-<div style="position:relative;overflow:hidden;background:var(--panel);border-left:2px solid var(--ink);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center"><div aria-hidden="true" style="position:absolute;width:250px;height:250px;right:-96px;top:-96px;border-radius:50%;background:var(--lav);border:2px solid var(--ink)"></div>${[["#discover","Events","What's happening?","var(--coral)"],["#communities","Communities","Find your people","var(--blue)"],["#projects","Projects","Build something","var(--lav)"],["#study","Study Hub","Notes & PYQs","var(--yellow)"]].map(x=>`<a class="hm-tile" href="${x[0]}" style="background:${x[3]};color:${x[3]=="var(--blue)"?"#fff":"var(--ink)"}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join("")}</div></section>
+<div style="position:relative;overflow:hidden;background:var(--panel);background:color-mix(in srgb,var(--panel) 62%,transparent);border-left:2px solid var(--ink);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center"><div aria-hidden="true" style="position:absolute;width:250px;height:250px;right:-96px;top:-96px;border-radius:50%;background:var(--lav);border:2px solid var(--ink)"></div>${[["#discover","Events","What's happening?","var(--coral)"],["#communities","Communities","Find your people","var(--blue)"],["#projects","Projects","Build something","var(--lav)"],["#study","Study Hub","Notes & PYQs","var(--yellow)"]].map(x=>`<a class="hm-tile" href="${x[0]}" style="background:${x[3]};color:${x[3]=="var(--blue)"?"#fff":"var(--ink)"}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join("")}</div></section>
 <div class="hm-band">${[[mine.length,"Going","#discover"],[st.joined.length,"Communities","#communities"],[saved.length,"Saved notes","#study"],[market.length+BM.open().length,"Items for sale","#market"]].map(s=>`<a href="${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></a>`).join("")}</div>
 <div class="wrap"><p class="mute" style="font-size:13px;margin:14px 0 0">Preview: the community posts below are sample content.</p></div>
 
@@ -545,7 +545,7 @@ ${sec("Study materials","Notes, PYQs and viva prep","study","Study Hub",`<div cl
 <div class="grid">${studyList.map(n=>{const on=saved.includes(n.id),col={Physics:"#8EA5F4",Chemistry:"#A8E5CF",Maths:"#FFD23F",ECE:"#CBC3F7",CAED:"#F6B9C8",Programming:"#F2705F"}[n.s]||"#CBC3F7";return `<div class="card study"><div class="sbar" style="background:${col}"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag" style="background:${col}">${esc(n.s)}</span><span class="tag">${esc(n.k)}</span>${n.db?"":`<span class="tag" style="opacity:.75">${String(n.id).startsWith("an")?"Only in this browser":"Sample"}</span>`}</div><h3>${esc(n.t)}</h3><div class="mute" style="font-size:13px">Sem ${n.sem} · ${n.db?(shKindOf(n.link)=="Folder"?"Drive folder":"Drive file"):n.pg+" pages"} · ${n.sv+(on?1:0)} saves</div><div class="mute" style="font-size:13px">${esc(n.u)}</div><div style="display:flex;gap:8px;margin-top:auto"><button class="btn ${on?"on":""}" data-save="${n.id}">${on?"Saved ✓":"Save"}</button>${n.db?`<a class="dlink ghost" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">Open ↗</a>`:`<button class="btn ghost" data-shsample>Preview</button>`}</div></div>`}).join("")||`<div class="empty">No ${sf=="All"?"":esc(sf)+" "}materials shared yet.</div>`}</div>`,`${saved.length?`${saved.length} saved to your profile. `:""}Shared by students, checked by moderators.`)}
 
 ${sec("Campus Pulse","Have your say",null,"",`<div class="poll-wrap"><div><p style="font-size:18px;margin:0 0 12px">Quick, anonymous polls about campus life. Results update as soon as you vote.</p><p class="mute" style="margin:0 0 18px">Every poll is moderated. Nobody sees who voted for what.</p><a class="btn ghost" href="#pulse" style="display:inline-flex;align-items:center;text-decoration:none;border-radius:99px;padding:0 18px;min-height:44px;font:700 13px 'Sofia Sans',system-ui,sans-serif;text-transform:none">More polls →</a></div>${fp?pollCard(fp):`<div class="card"><h3 style="font-size:19px">No polls right now</h3><p class="mute" style="margin:8px 0 0">New ones from the UNILOOP team show up here.</p></div>`}</div>`)}
-<div style="height:24px"></div>`},
+<div style="height:24px"></div></div>`},
 discover:()=>head("Campus Radar","Workshops, hackathons, club activities and career events happening at NHCE. RSVP to get a reminder.")+`<div class="wrap">${filters(events,"c")}<div class="grid" id="list">${events.length?events.map(evCard).join(""):evNone()}</div></div>`,
 communities:()=>head("Find your people","Interest-based groups run by students. Join a few to fill your home feed.")+`<div class="wrap" style="padding-top:28px"><div class="grid">${comms.map(comCard).join("")}</div>
 <h2 style="font-size:24px;margin:36px 0 14px">Community feed</h2><form id="postF" class="card" style="display:flex;gap:10px"><input id="postT" placeholder="Share something with your communities…" aria-label="New post" required><button class="btn">Post</button></form><div id="feed" style="display:grid;gap:12px;margin-top:12px">${[...st.posts].reverse().map(p=>`<div class="card"><b>You</b> <span class="mute" style="font-size:13px">· just now</span><p style="margin:6px 0 0">${esc(p)}</p></div>`).join("")}<div class="card"><b>Embedded & IoT</b> <span class="mute" style="font-size:13px">· 2h</span><p style="margin:6px 0 0">Anyone have a spare INMP441 mic? Building a voice assistant on ESP32-C3.</p></div><div class="card"><b>Code Club</b> <span class="mute" style="font-size:13px">· 5h</span><p style="margin:6px 0 0">Weekly DSA contest this Friday, 6 pm. Link in the group.</p></div></div><p class="mute" style="font-size:13px;margin-top:18px">Sample communities and posts.</p></div>`,
@@ -1701,7 +1701,7 @@ const render=keep=>{if(holdUI)return;const y=scrollY;let r=(location.hash.slice(
 if(v=="welcome"){if(keep!==1||!intInit){pick=[...(me().interests||[])];intExtra=pick.filter(x=>!allInterests.includes(x));intInit=true}}else intInit=false;if(v=="profile"&&keep!==1)avCur=null;const out=v=="signin"||v=="loading";document.body.classList.toggle("out",out);
 navSet(out?"":pages.map(p=>`<a href="#${p[0]}" class="${p[0]==v?"cur":""}"${p[0]==v?' aria-current="page"':""}>${p[1]}${navBadge(p[0])}</a>`).join(""));
 acmRender(out);
-$("app").innerHTML=(isDemo()&&!out?`<div class="demo-bar"><span>✦ Demo account</span><span style="font-weight:400">Sample data only. Anything you do stays in this browser.</span><button type="button" data-exitdemo>Exit demo</button></div>`:"")+views[v]();window.scrollTo(0,keep===1?y:0);pgFx(v);mountSignin();lfAfter(out);evAfter(out);pvAfter(out);bdAfter(out);shAfter(out);exAfter(out,v);dlAfter(v);glsAfter();gaView(v);stAfter(v)};
+$("app").innerHTML=(isDemo()&&!out?`<div class="demo-bar"><span>✦ Demo account</span><span style="font-weight:400">Sample data only. Anything you do stays in this browser.</span><button type="button" data-exitdemo>Exit demo</button></div>`:"")+views[v]();window.scrollTo(0,keep===1?y:0);pgFx(v);mountSignin();lfAfter(out);evAfter(out);pvAfter(out);bdAfter(out);shAfter(out);exAfter(out,v);dlAfter(v);glsAfter();gaView(v);stAfter(v);window.topoAfter&&topoAfter(v)};
 addEventListener("hashchange",render);addEventListener("hashchange",()=>{if(location.hash=="#demo"&&!(user&&prof))enterDemo()});
 
 document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.dataset.tab2){e.preventDefault();tab=a.dataset.tab2;render();return}if(a&&a.hasAttribute("data-forgot")){e.preventDefault();forgot();return}
@@ -2193,6 +2193,132 @@ addEventListener("change",e=>{const i=e.target,s=i&&S.get(i);if(!s)return;s.to=i
 const scan=()=>document.querySelectorAll('input[type="checkbox"]:not([data-sq])').forEach(upgrade);
 let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;scan()})}).observe(document.documentElement,{childList:true,subtree:true});
 scan();
+})();
+</script>
+<style>
+/* Topo Background (Kokonut UI): contour map behind the whole Home page, held in view while scrolling */
+.topo-zone{position:relative}
+.topo-layer{position:absolute;inset:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 120px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 120px),transparent)}
+.topo-stick{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;color:var(--ink)}
+.topo-stick canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .5s ease-out}
+.topo-stick canvas.on{opacity:1}
+.topo-stick canvas.now{transition:none}
+.topo-zone>:not(.topo-layer){position:relative;z-index:1}
+</style>
+<script>
+/* Topo Background: drifting contour map behind the whole Home page.
+   The canvas is only as big as the window and stays in view; the map is drawn at the page's scroll position,
+   so it moves with the page as if it were printed on it. Elevation numbers keep clear of text.
+   Port of Kokonut UI's topo-background (MIT, @dorianbaffier, kokonutui.com) to plain JS.
+   One instance at a time; it remounts after each page redraw and keeps its drift. */
+(()=>{
+const CELL=12,MIN_INTERVAL=.01,TERRAIN_SCALE=360,INDEX_EVERY=5,HILL_HEIGHT=.5,HILL_SPREAD=120,HILL_FOLLOW=9,HILL_RISE=5,
+  RIPPLE_MS=1800,RIPPLE_SPEED=.24,RIPPLE_WIDTH=42,RIPPLE_HEIGHT=.2,RIPPLE_WAVELENGTH=96,IDLE_FRAME_MS=33,
+  LABEL_SPACING=210,LABEL_BASE=500,LABEL_STEP=20,LABEL_MARGIN=.16,MAX_LABEL_ANGLE=Math.PI/3,
+  LABEL_FONT="500 10px 'Sofia Sans', ui-sans-serif, system-ui, sans-serif";
+const createNoise=seed=>{const p=Array.from({length:256},(_,i)=>i);let state=seed>>>0||1;
+  const random=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296};
+  for(let i=255;i>0;i--){const j=Math.floor(random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+  const perm=new Uint8Array(512);for(let i=0;i<512;i++)perm[i]=p[i&255];
+  const fade=t=>t*t*t*(t*(t*6-15)+10),lerp=(a,b,t)=>a+(b-a)*t;
+  const grad=(hash,x,y,z)=>{const h=hash&15,u=h<8?x:y;let v=z;if(h<4)v=y;else if(h===12||h===14)v=x;return((h&1)===0?u:-u)+((h&2)===0?v:-v)};
+  return(x,y,z)=>{const X=Math.floor(x)&255,Y=Math.floor(y)&255,Z=Math.floor(z)&255,fx=x-Math.floor(x),fy=y-Math.floor(y),fz=z-Math.floor(z),
+    u=fade(fx),v=fade(fy),w=fade(fz),A=perm[X]+Y,AA=perm[A]+Z,AB=perm[A+1]+Z,B=perm[X+1]+Y,BA=perm[B]+Z,BB=perm[B+1]+Z;
+    return lerp(lerp(lerp(grad(perm[AA],fx,fy,fz),grad(perm[BA],fx-1,fy,fz),u),lerp(grad(perm[AB],fx,fy-1,fz),grad(perm[BB],fx-1,fy-1,fz),u),v),
+      lerp(lerp(grad(perm[AA+1],fx,fy,fz-1),grad(perm[BA+1],fx-1,fy,fz-1),u),lerp(grad(perm[AB+1],fx,fy-1,fz-1),grad(perm[BB+1],fx-1,fy-1,fz-1),u),v),w)}};
+const cellSegments=(path,index,b,c)=>{const{x0,y0,x1,y1}=b,{top,right,bottom,left}=c,line=(ax,ay,bx,by)=>{path.moveTo(ax,ay);path.lineTo(bx,by)};
+  switch(index){case 1:case 14:line(x0,left,bottom,y1);break;case 2:case 13:line(bottom,y1,x1,right);break;case 3:case 12:line(x0,left,x1,right);break;
+    case 4:case 11:line(top,y0,x1,right);break;case 6:case 9:line(top,y0,bottom,y1);break;case 7:case 8:line(x0,left,top,y0);break;
+    case 5:line(x0,left,top,y0);line(bottom,y1,x1,right);break;case 10:line(top,y0,x1,right);line(x0,left,bottom,y1);break}};
+const offerLabel=(slots,label)=>{const{x,y}=label,wy=y+slots.off;
+  if(y<slots.height*LABEL_MARGIN||y>slots.height*(1-LABEL_MARGIN)||x<24||x>slots.width-24)return;
+  const band=slots.bands.get(Math.floor(wy/100));if(band&&band.some(r=>x>r.x0&&x<r.x1&&wy>r.y0&&wy<r.y1))return;
+  const row=Math.floor(wy/LABEL_SPACING),shifted=x+slots.drift+(row%2)*(LABEL_SPACING/2),col=Math.floor(shifted/LABEL_SPACING),
+    cx=(col+.5)*LABEL_SPACING,cy=(row+.5)*LABEL_SPACING,score=(shifted-cx)**2+(wy-cy)**2;
+  if(score>(LABEL_SPACING*.32)**2)return;const key=row*100000+col,cur=slots.best.get(key);if(!cur||score<cur.score)slots.best.set(key,{...label,score})};
+const offerCellLabel=(slots,[a,b,c,d],x0,y0,level,t)=>{const gx=b-a+c-d,gy=d-a+c-b,px=gx/(2*CELL),py=gy/(2*CELL),g2=px*px+py*py,
+  lift=g2>0?(t-(a+b+c+d)/4)/g2:0,half=CELL/2,ox=Math.max(-half,Math.min(half,lift*px)),oy=Math.max(-half,Math.min(half,lift*py));
+  let angle=Math.atan2(gx,-gy);if(angle>Math.PI/2)angle-=Math.PI;else if(angle<-Math.PI/2)angle+=Math.PI;if(Math.abs(angle)>MAX_LABEL_ANGLE)return;
+  offerLabel(slots,{x:x0+half+ox,y:y0+half+oy,angle,level})};
+const traceContours=(field,cols,rows,interval,minor,major,slots)=>{for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+  const a=field[j*cols+i],b=field[j*cols+i+1],c=field[(j+1)*cols+i+1],d=field[(j+1)*cols+i],x0=i*CELL,y0=j*CELL,
+    first=Math.ceil(Math.min(a,b,c,d)/interval),last=Math.floor(Math.max(a,b,c,d)/interval);if(first>last)continue;
+  const box={x0,y0,x1:x0+CELL,y1:y0+CELL};
+  for(let level=first;level<=last;level++){const t=level*interval,index=(a>t?8:0)|(b>t?4:0)|(c>t?2:0)|(d>t?1:0);if(index===0||index===15)continue;
+    const isIndex=level%INDEX_EVERY===0;
+    cellSegments(isIndex?major:minor,index,box,{top:x0+CELL*((t-a)/(b-a)),right:y0+CELL*((t-b)/(c-b)),bottom:x0+CELL*((t-d)/(c-d)),left:y0+CELL*((t-a)/(d-a))});
+    if(isIndex&&slots&&index!==5&&index!==10)offerCellLabel(slots,[a,b,c,d],x0,y0,level,t)}}};
+const stepHill=(h,dt)=>{const f=1-Math.exp(-HILL_FOLLOW*dt);h.x+=(h.targetX-h.x)*f;h.y+=(h.targetY-h.y)*f;const goal=h.on?1:0;h.amount+=(goal-h.amount)*(1-Math.exp(-HILL_RISE*dt));
+  return Math.abs(h.targetX-h.x)>.5||Math.abs(h.targetY-h.y)>.5||Math.abs(goal-h.amount)>.002};
+const mountTopo=(root,canvas,o={})=>{const ctx=canvas.getContext("2d");if(!ctx)return()=>{};
+  const interval=o.interval??.07,speed=o.speed??1,interactive=o.interactive??true,seed=o.seed??26,labels=o.labels??true;
+  const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches,noise=createNoise(seed);
+  let width=0,height=0,cols=0,rows=0,field=new Float32Array(0),color="";
+  const hill={x:0,y:0,targetX:0,targetY:0,amount:0,on:false},ripples=[];
+  let time=o.time||0,last=0,lastPaint=0,raf=0,visible=true,dead=false,off=0,lastScroll=-1e9,scrollRaf=0;
+  const slots={drift:0,width:0,height:0,off:0,best:new Map(),bands:new Map()};
+  const measureContent=()=>{const z=root.getBoundingClientRect(),bands=new Map(),range=document.createRange(),add=r=>{if(!r.width||!r.height)return;
+      const b={x0:r.left-14,y0:r.top-z.top-10,x1:r.right+14,y1:r.bottom-z.top+10};
+      for(let k=Math.floor(b.y0/100);k<=Math.floor(b.y1/100);k++){let a=bands.get(k);if(!a)bands.set(k,a=[]);a.push(b)}};
+    const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!canvas.parentElement.contains(n)?1:2});
+    while(walk.nextNode()){range.selectNodeContents(walk.currentNode);for(const r of range.getClientRects())add(r)}
+    for(const el of root.querySelectorAll("*")){if(canvas.parentElement.contains(el)||el.contains(canvas))continue;
+      if(/^(INPUT|TEXTAREA|SELECT|IMG|SVG|BUTTON|svg)$/.test(el.tagName)){add(el.getBoundingClientRect());continue}
+      const cs=getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden")continue;
+      if(!/rgba\([^)]*,\s*0\)|transparent/.test(cs.backgroundColor)||parseFloat(cs.borderTopWidth)>0||cs.boxShadow!=="none")add(el.getBoundingClientRect())}
+    slots.bands=bands};
+  const resize=()=>{const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);width=rect.width;height=rect.height;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    cols=Math.ceil(width/CELL)+1;rows=Math.ceil(height/CELL)+1;field=new Float32Array(cols*rows);color=getComputedStyle(canvas).color;measureContent()};
+  const sample=now=>{const z=time*.05,drift=time*6,hillOn=hill.amount>.001,spread=2*HILL_SPREAD*HILL_SPREAD,ringWidth=2*RIPPLE_WIDTH*RIPPLE_WIDTH;
+    for(let j=0;j<rows;j++){const y=j*CELL;for(let i=0;i<cols;i++){const x=i*CELL,nx=(x+drift)/TERRAIN_SCALE,ny=(y+off)/TERRAIN_SCALE;
+      let v=noise(nx,ny,z)*.78+noise(nx*2.3+17.1,ny*2.3+4.7,z*1.4)*.22;
+      if(hillOn){const dx=x-hill.x,dy=y-hill.y;v+=HILL_HEIGHT*hill.amount*Math.exp(-(dx*dx+dy*dy)/spread)}
+      for(const r of ripples){const age=now-r.start,d=Math.hypot(x-r.x,y-r.y)-age*RIPPLE_SPEED,f=1-age/RIPPLE_MS;
+        v+=RIPPLE_HEIGHT*f*f*Math.exp(-(d*d)/ringWidth)*Math.cos((d/RIPPLE_WAVELENGTH)*Math.PI*2)}
+      field[j*cols+i]=v}}};
+  const drawLabels=()=>{ctx.font=LABEL_FONT;ctx.textAlign="center";ctx.textBaseline="middle";
+    for(const l of slots.best.values()){const text=`${LABEL_BASE+l.level*LABEL_STEP}`,w=ctx.measureText(text).width+8;
+      ctx.save();ctx.translate(Math.round(l.x),Math.round(l.y));ctx.rotate(l.angle);ctx.globalCompositeOperation="destination-out";ctx.globalAlpha=1;
+      ctx.fillRect(-w/2,-6,w,12);ctx.globalCompositeOperation="source-over";ctx.globalAlpha=.5;ctx.fillText(text,0,.5);ctx.restore()}};
+  const paint=now=>{if(!width||!height)return;off=canvas.getBoundingClientRect().top-root.getBoundingClientRect().top;slots.off=off;sample(now);const minor=new Path2D(),major=new Path2D();slots.best.clear();slots.drift=time*6;slots.width=width;slots.height=height;
+    traceContours(field,cols,rows,Math.max(interval,MIN_INTERVAL),minor,major,labels?slots:null);
+    ctx.clearRect(0,0,width,height);ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineCap="round";
+    ctx.globalAlpha=.16;ctx.lineWidth=.75;ctx.stroke(minor);ctx.globalAlpha=.34;ctx.lineWidth=1.1;ctx.stroke(major);if(labels)drawLabels();ctx.globalAlpha=1};
+  const frame=now=>{raf=0;if(dead||!visible)return;if(!canvas.isConnected){destroy();return}
+    const dt=last?Math.min((now-last)/1000,.05):0;last=now;const hillMoving=stepHill(hill,dt);
+    while(ripples.length&&now-ripples[0].start>RIPPLE_MS)ripples.shift();const settling=hillMoving||ripples.length>0||now-lastScroll<220;
+    time+=dt*speed;if(o.onTime)o.onTime(time);
+    if(settling||now-lastPaint>=IDLE_FRAME_MS){paint(now);lastPaint=now}
+    if(speed>0||settling)raf=requestAnimationFrame(frame)};
+  const start=()=>{if(!raf&&visible&&!reduceMotion&&!dead){last=0;raf=requestAnimationFrame(frame)}};
+  let colorTimer=0;
+  const checkColor=()=>{const next=getComputedStyle(canvas).color;if(next!==color){color=next;if(reduceMotion||!raf)paint(performance.now())}};
+  const watchColor=()=>{if(visible&&!colorTimer){checkColor();colorTimer=setInterval(checkColor,500)}else if(!visible&&colorTimer){clearInterval(colorTimer);colorTimer=0}};
+  resize();paint(performance.now());start();
+  const ro=new ResizeObserver(()=>{resize();paint(performance.now())});ro.observe(canvas);
+  const co=new ResizeObserver(measureContent);co.observe(root);
+  const onScroll=()=>{if(dead||!visible)return;lastScroll=performance.now();
+    if(reduceMotion){if(!scrollRaf)scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;paint(performance.now())})}else start()};
+  addEventListener("scroll",onScroll,{passive:true});
+  let onScreen=true;const updateVisible=()=>{visible=onScreen&&document.visibilityState==="visible";watchColor();if(visible)start()};
+  const io=new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;updateVisible()});io.observe(root);
+  document.addEventListener("visibilitychange",updateVisible);watchColor();
+  const local=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  const onMove=e=>{if(e.pointerType!=="mouse")return;const p=local(e);if(!hill.on){hill.x=p.x;hill.y=p.y}hill.targetX=p.x;hill.targetY=p.y;hill.on=true;start()};
+  const onLeave=()=>{hill.on=false;start()};
+  const onDown=e=>{if(e.target.closest("a, button, input, textarea, select, label"))return;const p=local(e);ripples.push({...p,start:performance.now()});if(ripples.length>4)ripples.shift();start()};
+  if(interactive&&!reduceMotion){root.addEventListener("pointermove",onMove);root.addEventListener("pointerleave",onLeave);root.addEventListener("pointerdown",onDown)}
+  const destroy=()=>{if(dead)return;dead=true;cancelAnimationFrame(raf);cancelAnimationFrame(scrollRaf);removeEventListener("scroll",onScroll);ro.disconnect();co.disconnect();io.disconnect();document.removeEventListener("visibilitychange",updateVisible);
+    clearInterval(colorTimer);root.removeEventListener("pointermove",onMove);root.removeEventListener("pointerleave",onLeave);root.removeEventListener("pointerdown",onDown)};
+  return destroy};
+let kill=null,shown=false,T=0;
+window.topoAfter=v=>{if(kill){kill();kill=null}if(v!=="home")return;const host=document.getElementById("topoHome");if(!host)return;
+  const canvas=host.querySelector("canvas"),root=host.closest(".topo-zone");if(!canvas||!root)return;
+  if(shown)canvas.classList.add("on","now");
+  kill=mountTopo(root,canvas,{time:T,onTime:t=>{T=t}});
+  if(!shown){shown=true;requestAnimationFrame(()=>canvas.classList.add("on"))}};
+if(document.getElementById("topoHome"))topoAfter("home");
 })();
 </script>
 </body>
