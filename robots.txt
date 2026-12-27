@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://uniloop-nhce.vercel.app/sitemap.xml
+Sitemap: https://uniloop.runs-on.dev/sitemap.xml
